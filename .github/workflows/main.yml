@@ -16,7 +16,8 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/juce-framework/JUCE.git JUCE
       - name: Configure CMake
-        run: "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJUCE_DIR=JUCE
+        run:
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJUCE_DIR=JUCE
       - name: Build VST3
         run: cmake --build build --config Release
 
