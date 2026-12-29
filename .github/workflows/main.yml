@@ -16,15 +16,18 @@ jobs:
           submodules: recursive
       - name: Clone JUCE
         run: |
-          git clone --depth 1 https://github.com/juce-framework/JUCE.git C:/JUCE
+          git clone --depth 1 https://github.com/juce-framework/JUCE.git JUCE
       - name: Configure CMake
-        run: cmake -S. -B build -DCMAKE_BUILD_TYPE=Release -DJUCE_DIR=C:/JUCE
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJUCE_DIR=JUCE
 
       - name: Build VST3
         run: cmake --build build --config Release
 
-      - name: Upload VST3 Artifact
+        - name: Upload VST3 Artifact
         uses: actions/upload-artifact@v4
+        with:
+          name: vst3
+          path: build/RacerNoLonger_artefacts/Release/VST3/*.vst3
         with:
           path: build/RacerNoLonger_artefacts/Release/VST3/*.vst3
           if-no-files-found: error
