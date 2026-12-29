@@ -1,8 +1,6 @@
 name: Build VST3
 
 on:
-  push:
-    branches: [ main, master ]
   workflow_dispatch: # можно запускать вручную кнопкой Run workflow
 
 jobs:
@@ -16,9 +14,9 @@ jobs:
           submodules: recursive
       - name: Clone JUCE
         run: |
-          git clone --depth 1 https://github.com/juce-framework/JUCE.git/JUCE
+          git clone --depth 1 https://github.com/juce-framework/JUCE.git JUCE
       - name: Configure CMake
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJUCE_DIR=JUCE
+        run: "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJUCE_DIR=JUCE"
       - name: Build VST3
         run: cmake --build build --config Release
 
