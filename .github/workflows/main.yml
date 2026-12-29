@@ -16,7 +16,7 @@ jobs:
           submodules: recursive
       - name: Clone JUCE
         run: |
-          git clone --depth 1 https://github.com/juce-framework/JUCE.git JUCE
+          git clone --depth 1 https://github.com/juce-framework/JUCE.git/JUCE
       - name: Configure CMake
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJUCE_DIR=JUCE
       - name: Build VST3
@@ -27,6 +27,3 @@ jobs:
         with:
           name: vst3
           path: build/RacerNoLonger_artefacts/Release/VST3/*.vst3
-        with:
-          path: build/RacerNoLonger_artefacts/Release/VST3/*.vst3
-          if-no-files-found: error
